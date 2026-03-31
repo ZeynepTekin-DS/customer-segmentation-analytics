@@ -1,0 +1,24 @@
+PROJE ADI: Yapay Zeka ile Müşteri Segmentasyonu ve Stratejik Pazarlama Analizi
+
+UYGULAMA LİNKİ (Hugging Face): https://huggingface.co/spaces/zeynepptkn/customer-segmentation-analytics
+
+PROJE ÖZETİ: Bu çalışma, bir şirketin müşteri tabanını demografik veriler ve alışveriş alışkanlıkları (gelir, harcama miktarı, şikayet geçmişi, kanal tercihleri vb.) üzerinden analiz ederek anlamlı gruplara ayırmak amacıyla geliştirilmiştir.Veri seti kullanılarak; gelir düzeyi, harcama kapasitesi ve alışveriş kanalları (Web vs Mağaza) gibi kritik faktörlerin müşteri sadakati üzerindeki etkisi incelenmiştir. Proje, işletmelerin her müşteri grubuna özel kişiselleştirilmiş pazarlama stratejileri geliştirmesine olanak tanıyan bir dijital karar destek sistemi sunar.
+
+KULLANILAN MODELLER:
+
+    K-Means Clustering (Kümeleme): Gözetimsiz öğrenme (Unsupervised Learning) yöntemlerinden biri olan K-Means algoritması ile müşteriler benzer davranış özelliklerine göre 4 ana segmente ayrılmıştır.
+
+    Veri Ön İşleme (Preprocessing):
+        Standard Scaling: Gelir (Income) ve Harcama (Total Spent) gibi farklı ölçeklerdeki veriler, modelin tüm değişkenleri eşit ağırlıkta değerlendirmesi için standartlaştırılmıştır.
+        Feature Selection: Modelin performansını artırmak amacıyla en yüksek ayırt ediciliğe sahip 10 kritik değişken (Income, Age, Total_Spent, Recency vb.) seçilerek sütun uyumluluğu sağlanmıştır.
+
+ÖNEMLİ SONUÇLAR:
+    Dirsek Yöntemi (Elbow Method) ve Silhouette Skoru ile optimize edilen model, müşteri kitlesini ekonomik güç ve alışveriş sıklığına göre keskin bir şekilde ayrıştırabilmektedir. Analizler sonucunda Gelir (Income), Toplam Harcama (Total_Spent) ve Alışveriş Kanalları (Web/Store) değişkenlerinin segmentasyonu belirleyen en güçlü faktörler olduğu kanıtlanmıştır. Özellikle Cluster 3 (VIP Aileler) ve Cluster 2 (Genç Profesyoneller) grupları için farklı kanal stratejileri (Online vs Fiziksel Mağaza) geliştirilmesinin verimliliği artırdığı gözlemlenmiştir.
+
+NOTLAR:
+
+    Arayüz: Streamlit kütüphanesi ile hazırlanan modern ve merkezi arayüz sayesinde, kullanıcılar (pazarlama uzmanları) müşteri verilerini girerek ilgili segmenti ve o segmente özel pazarlama önerilerini saniyeler içinde görebilmektedir. Eğitilen K-Means modeli ve veri ölçekleyici (scaler) joblib ile paketlenmiş, Hugging Face Spaces üzerinde customer-segmentation-analytics  adıyla yayına alınmıştır.
+
+Hazırlayan: Zeynep Tekin
+
+Tarih: 25.03.2026
